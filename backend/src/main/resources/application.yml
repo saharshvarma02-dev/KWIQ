@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/kwiq}
+    username: ${DB_USER:kwiq}
+    password: ${DB_PASSWORD:kwiq}
+  jpa:
+    hibernate.ddl-auto: update   # replace with Flyway migrations before production
+    open-in-view: false
+kwiq:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiry-minutes: ${JWT_EXPIRY_MINUTES:120}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  seed: ${SEED_DEV_DATA:false}
+  import-osm: ${IMPORT_OSM:false}
